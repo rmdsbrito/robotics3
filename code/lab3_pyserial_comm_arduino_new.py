@@ -3,15 +3,14 @@ import datetime
 import time
 import serial
 
-PORT = "COM13"  # Ajustar para a porta do Arduino (ex.: '/dev/ttyACM0' no Linux)
-BAUDRATE = 9600  # Confirmar com o Serial.begin() do sketch do Arduino
+PORT = "COM14"  # Ajustar para a porta do Arduino
+BAUDRATE = 9600
 OUTPUT_FILE = f"imu_log_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
-
 
 def main():
     print("A iniciar aquisição...")
     ser = serial.Serial(PORT, baudrate=BAUDRATE, timeout=1)
-    time.sleep(2)  # Tempo habitual para o Arduino reiniciar ao abrir a porta série
+    time.sleep(2)
     ser.reset_input_buffer()
 
     print(f"Porta em uso: {ser.name} | A guardar em: {OUTPUT_FILE}")
