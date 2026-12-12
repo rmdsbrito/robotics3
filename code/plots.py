@@ -70,7 +70,7 @@ for ax, (col, label, color) in zip(axes, sensor_cols):
         df[col],
         marker="o",
         linewidth=1.8,
-        markersize=5,
+        markersize=1,
         color=color,
     )
     
