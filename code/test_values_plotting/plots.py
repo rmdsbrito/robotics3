@@ -85,7 +85,7 @@ fig.suptitle("Evolução temporal dos eixos do acelerómetro e giroscópio", fon
 plt.tight_layout(rect=[0, 0, 1, 0.96])
 
 # Guardar imagem na pasta "images"
-OUTPUT_FILE = Path(__file__).resolve().parent.parent / "images"
+OUTPUT_FILE = Path(__file__).resolve().parent.parent.parent / "images"
 
 plt.savefig(OUTPUT_FILE / "imu_columns_vs_time.png", dpi=150)
 print(f"Imagem guardada em: {OUTPUT_FILE}")
