@@ -96,6 +96,8 @@ if __name__ == "__main__":
     parser.add_argument("csv_wave", type=Path, help="CSV do gesto de acenar (waving)")
     parser.add_argument("csv_punch", type=Path, help="CSV do gesto de soco (punching)")
     parser.add_argument("--lam", type=float, default=0.98, help="Parâmetro lambda do filtro complementar (default: 0.98)")
+    parser.add_argument("--wave-win", type=float, nargs=2, default=[18.0, 35.0], help="Janela [t_ini, t_fim] para waving")
+    parser.add_argument("--punch-win", type=float, nargs=2, default=[6.0, 27.0], help="Janela [t_ini, t_fim] para punching")
     args = parser.parse_args()
 
     base_dir = Path(__file__).resolve().parent.parent
@@ -104,20 +106,27 @@ if __name__ == "__main__":
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     gestures = [
-        (args.csv_wave, "(i) Gesto de Acenar (Waving)"),
-        (args.csv_punch, "(ii) Gesto de Soco (Punching)"),
+        (args.csv_wave, "(i) Gesto de Acenar (Waving)", args.wave_win),
+        (args.csv_punch, "(ii) Gesto de Soco (Punching)", args.punch_win),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.5))
 
-    for col_idx, (csv_file, title) in enumerate(gestures):
+    for col_idx, (csv_file, title, (t_start, t_end)) in enumerate(gestures):
         t_s, acc_cal, gyro_cal = load_and_calibrate_imu(csv_file.resolve(), cal_path)
         ang_comp = run_complementary(t_s, acc_cal, gyro_cal, lam=args.lam)
 
+        mask = (t_s >= t_start) & (t_s <= t_end)
+        if not np.any(mask):
+            raise ValueError(f"Janela temporal [{t_start}, {t_end}] fora do intervalo do ficheiro {csv_file.name}.")
+
+        t_win = t_s[mask] - t_s[mask][0]
+        ang_win = ang_comp[mask]
+
         ax = axes[col_idx]
-        ax.plot(t_s, ang_comp[:, 0], label=r"Roll ($\gamma$)", color="tab:blue", linewidth=1.5)
-        ax.plot(t_s, ang_comp[:, 1], label=r"Pitch ($\beta$)", color="tab:orange", linewidth=1.5)
-        ax.plot(t_s, ang_comp[:, 2], label=r"Yaw ($\alpha$)", color="tab:green", linewidth=1.5)
+        ax.plot(t_win, ang_win[:, 0], label=r"Roll ($\gamma$)", color="tab:blue", linewidth=1.5)
+        ax.plot(t_win, ang_win[:, 1], label=r"Pitch ($\beta$)", color="tab:orange", linewidth=1.5)
+        ax.plot(t_win, ang_win[:, 2], label=r"Yaw ($\alpha$)", color="tab:green", linewidth=1.5)
 
         ax.set_title(title, fontsize=11, fontweight="bold")
         ax.set_xlabel("Tempo (s)", fontsize=10)
