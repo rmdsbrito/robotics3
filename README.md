@@ -21,6 +21,11 @@ Ficheiros para obter figuras dos relatórios:
 
     - cmd: python code/plot_ci_fusion.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv  
 
-- plot_fusion.py: Aplica a matemática associada à Covariance Intersection
+- plot_gestures.py: Aplica o inclinometro, o giroscópio, o filtro complementar e depois aplica-os nos datasets escolhidos: Os dos gestos
 
-    - cmd: python code/plot_ci_fusion.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv  
+    - cmd: python code/plot_gestures.py data/gestures/wave.csv data/gestures/punch.csv
+
+
+Ficheiros para retirar as métricas:
+
+data_dynamic_test
