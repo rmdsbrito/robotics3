@@ -76,3 +76,6 @@ Script auxiliar para visualizar os valores brutos obtidos em laboratório a part
 ```bash
 python code/test_values_plotting/plots.py data/[pasta]/[ficheiro.csv]
 ```
+
+## Link para a drive com os vídeos
+https://drive.google.com/drive/folders/10uR7vLjnCFRBMDqLBRGXkz2WCLkC40gW?usp=drive_link
