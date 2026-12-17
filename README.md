@@ -28,7 +28,14 @@ Ficheiros para obter figuras dos relatórios:
 
 Ficheiros para retirar as métricas:
 
-- data_dynamic_test.py: Calcula as métricas dos testes dinâmicos
+- data_dynamic_test.py: Calcula os fatores de escala do giroscópio (matriz 3x3 diagonal)
 
     - cmd: python code/test_values_plotting/data_dynamic_tests.py
-    
+
+- data_long_tests.py: Calcula as matrizes de covariância da derivada do bias para o acelerómetro e para o giroscópio (Q_a e Q_g)
+
+    - cmd: python code/test_values_plotting/data_long_tests.py
+
+- data_long_tests.py: Calcula as matrizes de covariância da derivada do bias para o acelerómetro e para o giroscópio (Q_a e Q_g)
+
+    - cmd: python code/test_values_plotting/data_long_tests.py

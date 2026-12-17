@@ -22,8 +22,8 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 CODE_FOLDER = Path(__file__).resolve().parent
-DATA_FOLDER = CODE_FOLDER.parent / "data/other"
-LONG_TEST_FILE = "imu_log_20261207_144832_long_20min.csv"
+DATA_FOLDER = CODE_FOLDER.parent.parent / "data/long"
+LONG_TEST_FILE = "20min_still.csv"
 
 DISCARD = 5.0  # Segundos iniciais e finais a descartar
 COLS = ["t_rel_s", "t_timer_us", "ax", "ay", "az", "gx", "gy", "gz"]
@@ -157,7 +157,7 @@ else:
     print("Aviso: calibration.npz não encontrado; a usar sinais brutos.")
 
 
-# Aplicar mét Allan e parâmetros para acelerómetro e giroscópio
+# Aplicar método de Allan e parâmetros para acelerómetro e giroscópio
 axis_names = ["X", "Y", "Z"]
 Qa_diag = np.zeros(3)
 Qg_diag = np.zeros(3)
