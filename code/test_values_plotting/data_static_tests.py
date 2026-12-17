@@ -30,19 +30,19 @@ from pathlib import Path
 
 # Config
 CODE_FOLDER = Path(__file__).resolve().parent
-DATA_FOLDER = CODE_FOLDER.parent / "data/set1"
+DATA_FOLDER = CODE_FOLDER.parent.parent / "data/set1"
 DISCARD = 2.0 # Segundos a descartar no início e no fim de cada ensaio
 G = 1000.0 # Valor esperado da gravidade medida pelo sensor (1000 mg)
 
 # Ideal: seis ensaios estáticos, um por semi-eixo
 # Colocar os ficheiros de acordo com o eixo da gravidade
 TESTS = {
-    "imu_log_20261207_142842_x_pos.csv": np.array([+1.0, 0.0, 0.0]),
-    "imu_log_20261207_143107_x_neg.csv": np.array([-1.0, 0.0, 0.0]),
-    "imu_log_20261207_142210_y_pos.csv": np.array([0.0, +1.0, 0.0]),
-    "imu_log_20261207_141612_y_neg.csv": np.array([0.0, -1.0, 0.0]),
-    "imu_log_20261207_141329_z_pos.csv": np.array([0.0, 0.0, +1.0]),
-    "imu_log_20261207_143336_z_neg.csv": np.array([0.0, 0.0, -1.0]),
+    "x_pos.csv": np.array([+1.0, 0.0, 0.0]),
+    "x_neg.csv": np.array([-1.0, 0.0, 0.0]),
+    "y_pos.csv": np.array([0.0, +1.0, 0.0]),
+    "y_neg.csv": np.array([0.0, -1.0, 0.0]),
+    "z_pos.csv": np.array([0.0, 0.0, +1.0]),
+    "z_neg.csv": np.array([0.0, 0.0, -1.0]),
 }
 
 COLS = ["t_rel_s", "t_timer_us", "ax", "ay", "az", "gx", "gy", "gz"]
