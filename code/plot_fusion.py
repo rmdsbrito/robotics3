@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
+# Função que garante que os .csv na cmd line têm o formato correto
 def load_and_calibrate_imu(csv_path: Path, npz_path: Path):
     df_raw = pd.read_csv(csv_path)
     rows = []
@@ -34,7 +34,7 @@ def load_and_calibrate_imu(csv_path: Path, npz_path: Path):
     gyro_cal = (np.linalg.inv(cal[Sg_key]) @ (gyro_raw - cal[bg_key]).T).T  # deg/s
     return t_s, acc_cal, gyro_cal
 
-
+# Transformações de angulos de euler para a matriz de rotação
 def euler_to_R(roll: float, pitch: float, yaw: float) -> np.ndarray:
     cr, sr = np.cos(roll), np.sin(roll)
     cp, sp = np.cos(pitch), np.sin(pitch)
@@ -45,7 +45,7 @@ def euler_to_R(roll: float, pitch: float, yaw: float) -> np.ndarray:
     Rx = np.array([[1.0, 0.0, 0.0], [0.0, cr, -sr], [0.0, sr, cr]])
     return Rz @ Ry @ Rx
 
-
+# Transformação da matriz de rotação para os angulos de euler
 def R_to_euler(R: np.ndarray):
     pitch = np.arcsin(np.clip(-R[2, 0], -1.0, 1.0))
     roll = np.arctan2(R[2, 1], R[2, 2])
@@ -56,7 +56,7 @@ def R_to_euler(R: np.ndarray):
 def wrap_angle_diff(target: float, ref: float) -> float:
     return ref + (target - ref + np.pi) % (2.0 * np.pi) - np.pi
 
-
+# Ciclo do filtro
 def run_complementary(t_s: np.ndarray, acc_cal: np.ndarray, gyro_dps: np.ndarray, lam: float):
     omega = np.deg2rad(gyro_dps)
     n = len(t_s)

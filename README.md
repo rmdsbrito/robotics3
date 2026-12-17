@@ -13,4 +13,8 @@ Ficheiros para obter figuras dos relatórios:
 
     - cmd: python code/plot_gyro.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv
 
-- plot_gyro.py: Aplica a matemática associada ao giroscópio
+- plot_fusion.py: Aplica a matemática associada ao filtro Complementar
+
+    - cmd: python code/plot_fusion.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv
+
+    
