@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
+# Função que garante que os .csv na cmd line têm o formato correto
 def load_and_calibrate_imu(csv_path: Path, npz_path: Path):
     df_raw = pd.read_csv(csv_path)
     rows = []
@@ -38,7 +38,7 @@ def load_and_calibrate_imu(csv_path: Path, npz_path: Path):
 def wrap_to_ref(angle: float, ref: float) -> float:
     return ref + (angle - ref + np.pi) % (2.0 * np.pi) - np.pi
 
-
+# Semelhante ao ficheiro plot_inclinometer.py
 def estimate_task3_inclinometer(acc_cal: np.ndarray) -> np.ndarray:
     """Tarefa 3: estimativa de [roll=0, pitch, yaw] pelo acelerómetro (rad)."""
     ax, ay, az = acc_cal[:, 0], acc_cal[:, 1], acc_cal[:, 2]
@@ -47,7 +47,7 @@ def estimate_task3_inclinometer(acc_cal: np.ndarray) -> np.ndarray:
     roll = np.zeros_like(pitch)
     return np.column_stack([roll, pitch, yaw])
 
-
+# Semelhante ao ficheiro plot_gyro.py
 def estimate_task4_gyroscope(t_s: np.ndarray, gyro_dps: np.ndarray) -> np.ndarray:
     """Tarefa 4: estimativa de [roll, pitch, yaw] pela integração da matriz R (rad)."""
     omega = np.deg2rad(gyro_dps)
@@ -74,7 +74,7 @@ def estimate_task4_gyroscope(t_s: np.ndarray, gyro_dps: np.ndarray) -> np.ndarra
 
     return np.unwrap(theta, axis=0)
 
-
+# Ciclo para a fusion dos dados com CI
 def fuse_covariance_intersection(
     t_s: np.ndarray,
     mu1_acc: np.ndarray,

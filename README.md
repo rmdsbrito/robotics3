@@ -13,8 +13,14 @@ Ficheiros para obter figuras dos relatórios:
 
     - cmd: python code/plot_gyro.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv
 
-- plot_fusion.py: Aplica a matemática associada ao filtro Complementar
+- plot_fusion.py: Aplica a matemática associada ao Filtro Complementar
 
     - cmd: python code/plot_fusion.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv
 
-    
+- plot_ci_fusion.py: Aplica a matemática associada à Covariance Intersection
+
+    - cmd: python code/plot_ci_fusion.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv  
+
+- plot_fusion.py: Aplica a matemática associada à Covariance Intersection
+
+    - cmd: python code/plot_ci_fusion.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv  
