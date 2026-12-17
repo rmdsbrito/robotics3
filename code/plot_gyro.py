@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
+# Função que garante que os .csv na cmd line têm o formato correto
 def load_and_calibrate_gyro(csv_path: Path, npz_path: Path):
     df_raw = pd.read_csv(csv_path)
     rows = []
@@ -30,7 +30,7 @@ def load_and_calibrate_gyro(csv_path: Path, npz_path: Path):
     gyro_cal = (np.linalg.inv(S_g) @ (gyro_raw - b_g).T).T  # deg/s
     return t_s, gyro_cal
 
-
+# Método do giroscópio -> Calcula ângulos segundo o método da matriz R
 def integrate_via_rotation_matrix(t_s: np.ndarray, gyro_dps: np.ndarray):
     """
     Via 1: Integração de Euler da matriz de rotação R(t+dt) = R(t)*(I + dt*Omega)
@@ -64,7 +64,7 @@ def integrate_via_rotation_matrix(t_s: np.ndarray, gyro_dps: np.ndarray):
     theta = np.unwrap(theta, axis=0)
     return np.rad2deg(theta)
 
-
+# Método do giroscópio -> Calcula ângulos segundo o método dos angulos de euler
 def integrate_via_euler_angles(t_s: np.ndarray, gyro_dps: np.ndarray):
     """
     Via 2: Integração direta das derivadas dos ângulos de Euler-ZYX.

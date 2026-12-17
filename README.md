@@ -5,7 +5,12 @@ Para evitar conflitos de PATH, todos os ficheiros devem ser corridos da página 
 
 Ficheiros para obter figuras dos relatórios:
 
-- plot_inclinometer.py: Aplica a matemática associada ao inclinometro e testa nos ficheiros escolhidos
+- plot_inclinometer.py: Aplica a matemática associada ao inclinometro e testa nos ficheiros escolhidos. Testa também os filtros no primeiros dos ficheiros enunciados em argv
 
-    - cmd: python code/plot_inclinometer.py data/arm/ssrot_x.csv data/arm/ssrot_x.csv data/arm/ssrot_z2.csv
+    - cmd: python code/plot_inclinometer.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv
 
+- plot_gyro.py: Aplica a matemática associada ao giroscópio, para o método da matriz e de dos angulos direto
+
+    - cmd: python code/plot_gyro.py data/arm/ssrot_x.csv data/arm/ssrot_y.csv data/arm/ssrot_z2.csv
+
+- plot_gyro.py: Aplica a matemática associada ao giroscópio
