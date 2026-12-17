@@ -23,7 +23,7 @@ import pandas as pd
 from pathlib import Path
 
 CODE_FOLDER = Path(__file__).resolve().parent
-DATA_FOLDER = CODE_FOLDER.parent / "data/arm"
+DATA_FOLDER = CODE_FOLDER.parent.parent / "data/arm"
 
 ANGLE_REF = 180.0 # Ângulo nominal de cada rotação (graus)
 DISCARD = 1.0 # Segundos a descartar no início e no fim de cada ensaio
@@ -31,7 +31,7 @@ COLS = ["t_rel_s", "t_timer_us", "ax", "ay", "az", "gx", "gy", "gz"]
 
 CONFIG_GYRO = {
     0: {  # Eixo X
-        "file": "imu_log_20261207_161033_arm_x.csv",
+        "file": "ssrot_x.csv",
         "t_bias": (1.5, 4.5),
         "segments": [
             (4.5, 13.5, +1),
@@ -43,7 +43,7 @@ CONFIG_GYRO = {
         ],
     },
     1: {  # Eixo Y
-        "file": "imu_log_20261207_162246_arm_y.csv",
+        "file": "ssrot_y.csv",
         "t_bias": (70.0, 80.0),
         "segments": [
             (3.8, 12.2, +1),
@@ -55,7 +55,7 @@ CONFIG_GYRO = {
         ],
     },
     2: {  # Eixo Z
-        "file": "imu_log_20261207_160432_arm_z.csv",
+        "file": "ssrot_z2.csv",
         "t_bias": (66.0, 73.0),
         "segments": [
             (3.4, 11.7, -1),

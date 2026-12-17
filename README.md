@@ -28,4 +28,7 @@ Ficheiros para obter figuras dos relatórios:
 
 Ficheiros para retirar as métricas:
 
-data_dynamic_test
+- data_dynamic_test.py: Calcula as métricas dos testes dinâmicos
+
+    - cmd: python code/test_values_plotting/data_dynamic_tests.py
+    
